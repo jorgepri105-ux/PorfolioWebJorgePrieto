@@ -1,0 +1,23 @@
+#root {width:100%;border:0;text-align:left;background:#09101c}
+.portfolio .hero {background:linear-gradient(115deg,#090e1b 20%,transparent),repeating-linear-gradient(90deg,transparent 0 43px,#182235 44px 45px),#101829}
+.portfolio .topbar {align-items:center;gap:1.2rem;padding-block:20px;border-bottom:1px solid #354052;margin-bottom:clamp(28px,5vw,70px)}
+.signature,.portfolio nav,.portfolio .eyebrow,.portfolio .section-kicker,.portfolio .stat-card span,.eden-preview small {font-family:ui-monospace,monospace}
+.signature {margin-right:auto;font-size:1.15rem;font-weight:700;color:white}.signature span {color:#72e8d5}
+.portfolio nav {display:flex;gap:1.2rem;font-size:.88rem}.portfolio nav a,.contact-details a {color:#9de8e2}
+.portfolio h1 {font-size:clamp(3.3rem,7.8vw,6.6rem);font-weight:750;letter-spacing:-.07em;max-width:9ch}
+.portfolio .eyebrow {border:0;border-left:3px solid #70ded1;border-radius:0;padding:4px 10px;background:transparent}
+.portfolio .hero-panel {border-radius:16px;background:#0b1524;gap:0;overflow:hidden;padding:0}
+.signal {display:block;width:100%;height:clamp(150px,18vw,220px);grid-column:1/-1;background:radial-gradient(ellipse,#203148 0%,transparent 68%)}
+.portfolio .stat-card {background:transparent;border:0;border-radius:0;border-top:1px solid #2a3849;padding:12px 17px}
+.portfolio .stat-card span {font-size:.76rem}.portfolio .stat-card strong {font-size:.92rem}
+.portfolio .btn-primary {background:#8af0dd}.portfolio .btn-primary,.portfolio .btn-secondary,.portfolio .lang-switch {border-radius:8px}
+.portfolio .project-featured {background:linear-gradient(125deg,#142c2b,#101e29);border-radius:18px}
+.eden-preview {min-width:0;background:#f4f8ef;color:#173b30;border-radius:18px;padding:20px;box-shadow:0 12px 30px #040b1350}
+.eden-preview header,.demo-tabs,.room-list button,.eden-preview label {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.eden-preview header strong {font:700 2rem Georgia,serif}.eden-preview small {font-size:.72rem;color:#355447}.eden-preview button {cursor:pointer;color:#153a2c;background:white;border:1px solid #c9dbc9;border-radius:9px;padding:9px 12px}
+.demo-tabs {justify-content:start;margin:15px 0}.eden-preview button[aria-pressed=true] {background:#175141;color:white}.eden-preview label {flex-wrap:wrap;font-size:.88rem}.eden-preview input {width:100%;accent-color:#21654e;margin:3px 0 10px}
+.room-list {display:grid;gap:6px}.room-list button {text-align:left;width:100%;font-size:.87rem}.room-list small,.room-list strong {display:block}.room-list b {white-space:nowrap}.eden-preview .room-detail p,.eden-preview p {color:#264c39}.room-detail h4 {font-size:1.2rem;margin:16px 0 6px}.room-detail button {margin:10px 0}
+.contact-details {display:grid;gap:5px;margin:24px auto;text-align:center;font-style:normal;color:#c1d5e0}.contact-details strong {color:white}
+.portfolio :focus-visible {outline:3px solid #e29a50;outline-offset:3px}
+@media(max-width:640px){.portfolio .hero-panel {grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio .topbar{gap:12px}.portfolio nav{gap:10px}.portfolio .project-featured{padding:18px}.eden-preview{padding:14px}}
+@media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}.portfolio *{transition:none!important}}

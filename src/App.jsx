@@ -1,3 +1,6 @@
+import EdenDemo from "./EdenDemo";
+import Signal from "./Signal";
+import "./studio.css";
 import { useEffect, useMemo, useState } from "react";
 
 const githubProfileUrl = "https://github.com/jorgepri105-ux";
@@ -519,8 +522,10 @@ export default function PortfolioJorgePrieto() {
       `}</style>
 
       <div className="portfolio">
-        <section className="hero">
+        <section className="hero" id="inicio">
           <div className="container topbar">
+            <a className="signature" href="#inicio">JP<span>/</span> Dev</a>
+            <nav><a href="#proyectos">{t.projectsTitle}</a><a href="#contacto">{t.contact}</a></nav>
             <button
               type="button"
               className="lang-switch"
@@ -543,6 +548,7 @@ export default function PortfolioJorgePrieto() {
             </div>
 
             <div className="hero-panel">
+              <Signal />
               {t.stats.map((item) => (
                 <div key={item.label} className="stat-card">
                   <span>{item.label}</span>
@@ -570,11 +576,7 @@ export default function PortfolioJorgePrieto() {
                   ))}
                 </div>
               </div>
-              <ul className="project-features">
-                {t.eden.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
+              <EdenDemo language={language} />
             </article>
             <div className="grid-3">
               {t.projects.map((project) => (
@@ -662,6 +664,11 @@ export default function PortfolioJorgePrieto() {
               <a href="mailto:jorgepri105@gmail.com" className="btn-primary">{t.emailButton}</a>
               <a href={githubProfileUrl} className="btn-secondary">GitHub</a>
             </div>
+            <address className="contact-details">
+              <strong>Jorge Prieto Arias</strong>
+              <span>{language === "es" ? "Desarrollador Full Stack · Madrid, España" : "Full Stack Developer · Madrid, Spain"}</span>
+              <a href="mailto:jorgepri105@gmail.com">jorgepri105@gmail.com</a>
+            </address>
           </div>
         </section>
       </div>
