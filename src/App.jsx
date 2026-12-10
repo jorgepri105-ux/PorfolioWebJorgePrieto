@@ -1,11 +1,14 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
+const githubProfileUrl = "https://github.com/jorgepri105-ux";
+const portfolioSourceUrl = `${githubProfileUrl}/PorfolioWebJorgePrieto`;
 
 export default function PortfolioJorgePrieto() {
   const [language, setLanguage] = useState("es");
 
   const content = useMemo(() => ({
     es: {
-      badge: "Desarrollo web · Ciberseguridad · Perfil técnico junior",
+      badge: "Desarrollo web · Ciberseguridad",
       heroTitle: "Jorge Prieto",
       heroLead:
         "Desarrollador web con formación en ciberseguridad, experiencia en desarrollo de aplicaciones web y orientación a construir soluciones funcionales, seguras y bien presentadas.",
@@ -16,7 +19,7 @@ export default function PortfolioJorgePrieto() {
         { label: "Especialidad", value: "Desarrollo + Seguridad" },
         { label: "Ubicación", value: "Madrid, España" },
         { label: "Stack", value: "Frontend, Backend y APIs" },
-        { label: "Perfil", value: "Junior con base sólida" },
+        { label: "Formación", value: "Técnico Superior en DAW" },
       ],
       aboutKicker: "Sobre mí",
       aboutTitle: "Perfil técnico con visión práctica",
@@ -41,8 +44,21 @@ export default function PortfolioJorgePrieto() {
           text: "Base sólida en desarrollo web, lógica de programación, bases de datos y construcción de aplicaciones funcionales.",
         },
       ],
-      projectsKicker: "Proyectos destacados",
-      projectsTitle: "Trabajo y líneas que me representan",
+      projectsTitle: "Proyectos",
+      eden: {
+        title: "Edén",
+        status: "Proyecto personal en desarrollo",
+        description:
+          "Aplicación móvil para buscar habitación, encontrar compañeros de piso y publicar anuncios de vivienda compartida.",
+        role:
+          "Definí el producto y diseñé los flujos de búsqueda, publicación y contacto. Trabajo en la interfaz móvil y en su integración con Firebase.",
+        features: [
+          "Anuncios y búsqueda por barrio o universidad",
+          "Favoritos, chat y propuestas de visita",
+          "Autenticación y datos con Firebase",
+        ],
+      },
+      sourceButton: "Ver código en GitHub",
       projects: [
         {
           title: "Auditorías web y análisis de vulnerabilidades",
@@ -59,8 +75,9 @@ export default function PortfolioJorgePrieto() {
         {
           title: "Portfolio profesional en React",
           description:
-            "Web personal diseñada para mostrar perfil, tecnologías, experiencia y proyectos, con una estructura clara y preparada para crecer con demos reales.",
-          tags: ["React", "Vite", "UI", "Responsive"],
+            "Diseñé y desarrollé esta web personal con una interfaz adaptable a móvil y ordenador, un selector de idioma español e inglés y despliegue en Vercel.",
+          tags: ["React", "Vite", "JavaScript", "Vercel"],
+          url: portfolioSourceUrl,
         },
       ],
       languagesKicker: "Idiomas",
@@ -71,13 +88,11 @@ export default function PortfolioJorgePrieto() {
       ],
       contactKicker: "Contacto",
       contactTitle: "Disponible para nuevas oportunidades",
-      contactText:
-        "Este portfolio ya permite cambiar entre español e inglés. El siguiente paso será añadir proyectos reales, vistas previas, enlaces a GitHub, CV descargable y una versión aún más orientada a recruiters.",
       emailButton: "Enviar email",
-      linksButton: "LinkedIn / GitHub",
+      languageLabel: "Switch to English",
     },
     en: {
-      badge: "Web development · Cybersecurity · Junior technical profile",
+      badge: "Web development · Cybersecurity",
       heroTitle: "Jorge Prieto",
       heroLead:
         "Web developer with cybersecurity training, experience in web application development, and a strong focus on building functional, secure, and well-presented solutions.",
@@ -88,7 +103,7 @@ export default function PortfolioJorgePrieto() {
         { label: "Specialty", value: "Development + Security" },
         { label: "Location", value: "Madrid, Spain" },
         { label: "Stack", value: "Frontend, Backend and APIs" },
-        { label: "Profile", value: "Junior with solid foundations" },
+        { label: "Education", value: "Higher Technician in Web Development" },
       ],
       aboutKicker: "About me",
       aboutTitle: "Technical profile with a practical mindset",
@@ -113,8 +128,21 @@ export default function PortfolioJorgePrieto() {
           text: "Strong foundation in web development, programming logic, databases, and building functional applications.",
         },
       ],
-      projectsKicker: "Featured projects",
-      projectsTitle: "Work and areas that represent me",
+      projectsTitle: "Projects",
+      eden: {
+        title: "Edén",
+        status: "Personal project in development",
+        description:
+          "A mobile app for finding rooms and roommates and posting shared housing listings.",
+        role:
+          "I defined the product and designed the search, listing and messaging flows. I work on the mobile interface and its Firebase integration.",
+        features: [
+          "Listings and search by neighborhood or university",
+          "Favorites, messaging and viewing requests",
+          "Authentication and data with Firebase",
+        ],
+      },
+      sourceButton: "View source on GitHub",
       projects: [
         {
           title: "Web audits and vulnerability analysis",
@@ -131,8 +159,9 @@ export default function PortfolioJorgePrieto() {
         {
           title: "Professional portfolio in React",
           description:
-            "Personal website designed to showcase profile, technologies, experience, and projects, with a clear structure ready to grow with real demos.",
-          tags: ["React", "Vite", "UI", "Responsive"],
+            "I designed and built this responsive personal website, added a Spanish and English language switcher, and deployed it to Vercel.",
+          tags: ["React", "Vite", "JavaScript", "Vercel"],
+          url: portfolioSourceUrl,
         },
       ],
       languagesKicker: "Languages",
@@ -143,14 +172,16 @@ export default function PortfolioJorgePrieto() {
       ],
       contactKicker: "Contact",
       contactTitle: "Open to new opportunities",
-      contactText:
-        "This portfolio already supports switching between Spanish and English. The next step will be adding real projects, previews, GitHub links, a downloadable CV, and an even stronger recruiter-focused version.",
       emailButton: "Send email",
-      linksButton: "LinkedIn / GitHub",
+      languageLabel: "Cambiar a español",
     },
   }), []);
 
   const t = content[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const skills = [
     "HTML",
@@ -409,6 +440,44 @@ export default function PortfolioJorgePrieto() {
           border-color: rgba(34, 211, 238, 0.36);
           box-shadow: 0 20px 40px rgba(0,0,0,0.16);
         }
+        .project-featured {
+          display: grid;
+          grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+          gap: 30px;
+          align-items: center;
+          margin-bottom: 22px;
+          border-color: #3a7466;
+          background: linear-gradient(120deg, #16322f, #101c2c 80%);
+        }
+        .project-featured h3 {
+          margin: 8px 0 14px;
+          font-size: clamp(2.2rem, 5vw, 3.6rem);
+          line-height: 1;
+        }
+        .project-featured .project-status {
+          color: #a0efce;
+          font-size: .88rem;
+          font-weight: 700;
+        }
+        .project-featured .project-role { margin-top: 12px; }
+        .project-features {
+          margin: 0;
+          padding: 18px 22px 18px 42px;
+          border-radius: 20px;
+          background: #101f2a;
+          color: #e6eef8;
+          line-height: 1.65;
+        }
+        .project-features li + li { margin-top: 10px; }
+        .project-features li::marker { color: #a0efce; }
+        .project-tags { margin-top: 18px; }
+        .project-link {
+          display: inline-block;
+          margin-top: 18px;
+          color: #9be7f5;
+          text-decoration: underline;
+          text-underline-offset: .2em;
+        }
         .tag {
           padding: 8px 12px;
           border-radius: 999px;
@@ -421,17 +490,11 @@ export default function PortfolioJorgePrieto() {
           text-align: center;
           padding: 18px 0 6px;
         }
-        .contact-box p {
-          max-width: 760px;
-          margin: 18px auto 0;
-          color: #bfd0e2;
-          line-height: 1.9;
-          font-size: 1.03rem;
-        }
         @media (max-width: 920px) {
           .hero-grid,
           .about-grid,
-          .grid-3 {
+          .grid-3,
+          .project-featured {
             grid-template-columns: 1fr;
           }
           .hero {
@@ -459,7 +522,9 @@ export default function PortfolioJorgePrieto() {
         <section className="hero">
           <div className="container topbar">
             <button
+              type="button"
               className="lang-switch"
+              aria-label={t.languageLabel}
               onClick={() => setLanguage((prev) => (prev === "es" ? "en" : "es"))}
             >
               {t.languageButton}
@@ -483,6 +548,48 @@ export default function PortfolioJorgePrieto() {
                   <span>{item.label}</span>
                   <strong>{item.value}</strong>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="proyectos" className="section">
+          <div className="container">
+            <div className="section-header">
+              <h2>{t.projectsTitle}</h2>
+            </div>
+            <article className="project-card project-featured">
+              <div>
+                <p className="project-status">{t.eden.status}</p>
+                <h3>{t.eden.title}</h3>
+                <p>{t.eden.description}</p>
+                <p className="project-role">{t.eden.role}</p>
+                <div className="tag-list project-tags">
+                  {["React Native", "Expo", "TypeScript", "Firebase"].map((tag) => (
+                    <span key={tag} className="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <ul className="project-features">
+                {t.eden.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </article>
+            <div className="grid-3">
+              {t.projects.map((project) => (
+                <article key={project.title} className="project-card">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <div className="tag-list project-tags">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="tag">{tag}</span>
+                    ))}
+                  </div>
+                  {project.url && (
+                    <a href={project.url} className="project-link">{t.sourceButton}</a>
+                  )}
+                </article>
               ))}
             </div>
           </div>
@@ -529,29 +636,6 @@ export default function PortfolioJorgePrieto() {
           </div>
         </section>
 
-        <section id="proyectos" className="section">
-          <div className="container">
-            <div className="section-header">
-              <p className="section-kicker">{t.projectsKicker}</p>
-              <h2>{t.projectsTitle}</h2>
-            </div>
-
-            <div className="grid-3">
-              {t.projects.map((project) => (
-                <article key={project.title} className="project-card">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <div className="tag-list" style={{ marginTop: 18 }}>
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="tag">{tag}</span>
-                    ))}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section className="section section-alt">
           <div className="container">
             <div className="section-header">
@@ -574,10 +658,9 @@ export default function PortfolioJorgePrieto() {
               <p className="section-kicker">{t.contactKicker}</p>
               <h2>{t.contactTitle}</h2>
             </div>
-            <p>{t.contactText}</p>
             <div className="hero-actions" style={{ justifyContent: "center" }}>
               <a href="mailto:jorgepri105@gmail.com" className="btn-primary">{t.emailButton}</a>
-              <a href="#" className="btn-secondary">{t.linksButton}</a>
+              <a href={githubProfileUrl} className="btn-secondary">GitHub</a>
             </div>
           </div>
         </section>
