@@ -1,3 +1,4 @@
+import MadridMap from "./MadridMap";
 import { useState } from "react";
 
 const rooms = [
@@ -18,8 +19,9 @@ export default function EdenDemo({ language }) {
   }
   return <section className="eden-preview" aria-label={es ? "Demo de Edén" : "Edén demo"}>
     <header><strong>Edén</strong><small>{es ? "Demo · Datos ficticios" : "Demo · Sample data"}</small></header>
+    <MadridMap rooms={visible} es={es} onSelect={setSelected} />
     {selected ? <div className="room-detail">
-      <button onClick={() => setSelected(null)}>← {es ? "Volver al listado" : "Back to listings"}</button>
+      <button onClick={() => setSelected(null)}>← {es ? "Volver al mapa" : "Back to map"}</button>
       <h4>{selected[language]}</h4><p>{selected.area} · Madrid</p>
       <p>{selected.price} € / {es ? "mes" : "month"}</p>
       <p>{es ? "Personas que ya viven en el piso" : "Current flatmates"} · {selected.people}</p>
@@ -27,7 +29,7 @@ export default function EdenDemo({ language }) {
     </div> : <>
       <div className="demo-tabs">{[false,true].map(value => <button key={String(value)} aria-pressed={onlySaved === value} onClick={() => setOnlySaved(value)}>{value ? (es ? "Guardados" : "Saved") + ' (' + saved.length + ')' : (es ? "Mercado" : "Browse")}</button>)}</div>
       <label>{es ? "Precio máximo" : "Maximum rent"} <b>{budget} €</b><input type="range" min="450" max="700" step="10" value={budget} onChange={event => setBudget(Number(event.target.value))}/></label>
-      <div className="room-list">{visible.map(room => <button key={room.area} onClick={() => setSelected(room)}><span><strong>{room[language]}</strong><small>{room.area} · Madrid</small></span><b>{room.price} € ›</b></button>)}</div>
+
       {!visible.length && <p role="status">{es ? "No hay habitaciones que coincidan con esta selección." : "No rooms match this selection."}</p>}
     </>}
   </section>;
