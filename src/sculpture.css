@@ -1,0 +1,9 @@
+.sculpture {grid-column:1/-1;margin:0;padding:16px;min-width:0;background:radial-gradient(ellipse at 50% 40%,#203045,#0c1726 72%);text-align:left}
+.sculpture figcaption,.sculpt-tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sculpture figcaption {justify-content:space-between;font-size:.8rem;color:#dce7f1}
+.sculpture figcaption span {font: .72rem ui-monospace,monospace;color:#9ce3d6}
+.sculpture canvas {display:block;width:100%;height:clamp(215px,22vw,310px);cursor:grab;touch-action:none}
+.sculpt-tools button {border:1px solid #536478;color:#dbe4ec;background:#132335;border-radius:6px;padding:6px 10px;font-size:.78rem;cursor:pointer}
+.sculpt-tools button[aria-pressed=true] {color:#052c25;background:#a0ebd9;border-color:#a0ebd9}
+.sculpt-tools button:last-child {margin-left:auto}
+.sculpture p {font-size:.77rem;line-height:1.55;color:#bbcadb;margin:9px 0 0}

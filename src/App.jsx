@@ -548,7 +548,7 @@ export default function PortfolioJorgePrieto() {
             </div>
 
             <div className="hero-panel">
-              <Signal />
+              <Signal language={language} />
               {t.stats.map((item) => (
                 <div key={item.label} className="stat-card">
                   <span>{item.label}</span>
